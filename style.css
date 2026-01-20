@@ -1,0 +1,227 @@
+/* Reset and base */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: TimesNewRoman, sans-serif;
+    background-color: #fff;
+    color: #222;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    transition: background-color 0.3s ease, color 0.3s ease; /* Tambahkan transisi */
+}
+
+/* Header */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background-color: #4a90e2;
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    transition: background-color 0.3s ease; /* Tambahkan transisi */
+}
+
+/* Title */
+header h1 {
+    font-weight: 700;
+    font-size: 1.5rem;
+}
+
+/* Top right controls container */
+.top-right-controls {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+/* Logo */
+ .logo {
+     /* Gaya dasar untuk container logo */
+     display: flex;
+     align-items: center; /* Vertically center the logo */
+ }
+ .logo img {
+     height: 50px; /* Sesuaikan tinggi logo */
+     width: auto; /* Biarkan lebar menyesuaikan secara otomatis */
+     transition: height 0.3s ease; /* Efek transisi saat ukuran berubah */
+ }
+ /* Gaya tambahan untuk mode gelap */
+ body.dark-mode .logo img {
+     /* Jika kamu ingin logo yang berbeda di mode gelap */
+     /* Misalnya, mengganti warna logo */
+ }
+ /* Responsif (opsional) */
+ @media (max-width: 768px) {
+     .logo img {
+         height: 40px; /* Ukuran logo yang lebih kecil di layar kecil */
+     }
+ }
+
+/* Mode toggle button */
+#modeToggle {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 1.25rem;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+#modeToggle:hover {
+    color: #dcdcdc;
+}
+
+/* Menu button (hamburger) */
+.menu-btn {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 25px;
+    height: 20px;
+    border: none;
+    background: none;
+    cursor: pointer;
+}
+
+.menu-btn span {
+    height: 3px;
+    background-color: white;
+    border-radius: 2px;
+    display: block;
+    transition: background-color 0.3s ease; /* Tambahkan transisi */
+}
+
+/* Navigation menu */
+nav {
+    background-color: #357ABD;
+    padding: 0.5rem 1.5rem;
+    transition: max-height 0.3s ease, background-color 0.3s ease; /* Tambahkan transisi */
+    overflow: hidden;
+}
+
+nav ul {
+    list-style: none;
+    display: flex;
+    justify-content: flex-end;
+    gap: 2rem;
+}
+
+nav ul li a {
+    color: white;
+    font-weight: 600;
+    text-decoration: none;
+    padding: 0.5rem 0;
+    display: inline-block;
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+    text-decoration: underline;
+}
+
+/* Hide menu by default on small screens */
+@media (max-width: 768px) {
+    nav {
+        max-height: 0;
+    }
+    nav.show {
+        max-height: 300px;
+    }
+    nav ul {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+    }
+}
+
+/* Utility hidden class */
+.hidden {
+    max-height: 0 !important;
+}
+
+/* Main content */
+main {
+    flex-grow: 1;
+    padding: 1rem 1.5rem 3rem;
+    max-width: 960px;
+    margin: 0 auto;
+    transition: color 0.3s ease; /* Tambahkan transisi */
+}
+
+/* Image container and resizing control */
+.image-container {
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.image-container img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 8px;
+    transition: width 0.25s ease;
+}
+
+/* Resize input slider styling */
+#imageSizeRange {
+    margin-top: 0.75rem;
+    width: 70%;
+}
+
+/* Articles */
+.articles article {
+    margin-bottom: 1.75rem;
+    background-color: #f3f3f3;
+    border-radius: 8px;
+    padding: 1rem 1rem;
+    transition: background-color 0.3s ease, color 0.3s ease; /* Tambahkan transisi */
+}
+
+/* Article titles */
+.articles h2 {
+    margin-bottom: 0.5rem;
+}
+
+/* Footer */
+footer {
+    background-color: #4a90e2;
+    color: white;
+    text-align: center;
+    padding: 1rem 1.5rem;
+    font-size: 0.9rem;
+    margin-top: auto;
+    transition: background-color 0.3s ease; /* Tambahkan transisi */
+}
+
+/* Dark mode overrides */
+body.dark-mode {
+    background-color: #121212;
+    color: dimgray;
+}
+
+body.dark-mode header {
+    background-color: #222;
+}
+
+body.dark-mode .menu-btn span {
+    background-color: #222;
+}
+
+body.dark-mode nav {
+    background-color: #444;
+}
+
+body.dark-mode footer {
+    background-color: #222;
+}
+
+body.dark-mode .articles article {
+    background-color: #333;
+    color: #ddd;
+}
